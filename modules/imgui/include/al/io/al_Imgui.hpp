@@ -2,6 +2,7 @@
 #define INCLUDE_AL_IMGUI_HPP
 
 #include "imgui.h"
+#include "imgui_stdlib.h"
 
 namespace al {
 

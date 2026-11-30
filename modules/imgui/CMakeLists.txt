@@ -1,32 +1,31 @@
-
-### Imgui ###
+# ## Imgui ###
 if(ALLOLIB_BUILD_SHARED)
-    set(ALLOLIB_EXTERNAL_LIB_TYPE "SHARED")
+  set(ALLOLIB_EXTERNAL_LIB_TYPE "SHARED")
 else()
-    set(ALLOLIB_EXTERNAL_LIB_TYPE "STATIC")
+  set(ALLOLIB_EXTERNAL_LIB_TYPE "STATIC")
 endif()
 
 add_library(imgui ${ALLOLIB_EXTERNAL_LIB_TYPE}
-    external/imgui/imgui.cpp
-    external/imgui/imgui_demo.cpp
-    external/imgui/imgui_draw.cpp
-    external/imgui/imgui_widgets.cpp
+  external/imgui/imgui.cpp
+  external/imgui/imgui_demo.cpp
+  external/imgui/imgui_draw.cpp
+  external/imgui/imgui_widgets.cpp
+  external/imgui/misc/cpp/imgui_stdlib.cpp
 )
 
 target_include_directories(imgui PUBLIC
-    external/imgui
-    external/imgui/examples
+  external/imgui
+  external/imgui/examples
+  external/imgui/misc/cpp
 )
 
 set_target_properties(imgui PROPERTIES
-    CXX_STANDARD 14
-    CXX_STANDARD_REQUIRED ON
-    DEBUG_POSTFIX d
+  CXX_STANDARD 14
+  CXX_STANDARD_REQUIRED ON
+  DEBUG_POSTFIX d
 )
 
-
-
-### alimgui ###
+# ## alimgui ###
 set(headers
   include/al/io/al_Imgui.hpp
 )
