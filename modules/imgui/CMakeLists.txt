@@ -16,7 +16,6 @@ add_library(imgui ${ALLOLIB_EXTERNAL_LIB_TYPE}
 target_include_directories(imgui PUBLIC
   external/imgui
   external/imgui/examples
-  external/imgui/misc/cpp
 )
 
 set_target_properties(imgui PROPERTIES
