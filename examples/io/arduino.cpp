@@ -34,13 +34,14 @@ void loop() {
 */
 
 class MyApp : public App {
-public:
+ public:
   SerialIO serialIO;
 
   float x = 0;
   float y = 0;
 
-  void onInit() {
+  void onInit()
+  {
     // Query ports and print port list
     std::vector<serial::PortInfo> ports = serial::list_ports();
 
@@ -53,12 +54,13 @@ public:
     // Use last port, likely the right one on Windows
     auto lastPort = ports.back().port;
     // Initialize serial port
-    serialIO.init(lastPort, 9600);
+    serialIO.open(lastPort, 9600);
   }
 
-  void onAnimate(double dt) {
+  void onAnimate(double dt)
+  {
     // Read lines from Arduino serial port
-    auto lines = serialIO.getLines();
+    auto lines = serialIO.read();
     for (auto line : lines) {
       auto separatorIndex = line.find(":");
       std::string id = line.substr(0, separatorIndex);
@@ -67,13 +69,15 @@ public:
       if (id == "0") {
         // Convert to float and scale
         x = std::stof(value) / 1023.0f;
-      } else if (id == "1") {
+      }
+      else if (id == "1") {
         y = std::stof(value) / 1023.0f;
       }
     }
   }
 
-  void onDraw(Graphics &g) {
+  void onDraw(Graphics& g)
+  {
     Mesh m;
     addSphere(m);
     g.clear();
@@ -82,13 +86,15 @@ public:
     g.draw(m);
   }
 
-  void onExit() {
+  void onExit()
+  {
     // Remember to cleanup or your app will crash on exit
-    serialIO.cleanup();
+    serialIO.close();
   }
 };
 
-int main(int argc, char **argv) {
+int main(int argc, char** argv)
+{
   MyApp().start();
 
   return 0;
